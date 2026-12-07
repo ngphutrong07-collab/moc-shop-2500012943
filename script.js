@@ -1,3 +1,24 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAZIO65Ml8zR3BuNrTdDLvsdRUVPebLfqE",
+  authDomain: "moc-shop-2500012943-173a0.firebaseapp.com",
+  projectId: "moc-shop-2500012943-173a0",
+  storageBucket: "moc-shop-2500012943-173a0.firebasestorage.app",
+  messagingSenderId: "857527633540",
+  appId: "1:857527633540:web:40a4f237caa5b00f95e4d1",
+  measurementId: "G-40BE5F37YE"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
 const CART_STORAGE_KEY = "ehe_coffee_cart";
 const SHIPPING_FEE = 25000;
 const FREESHIP_THRESHOLD = 300000;
@@ -21,6 +42,7 @@ const subtotalEl = document.getElementById("subtotal-amount");
 const shippingEl = document.getElementById("shipping-amount");
 const totalEl = document.getElementById("total-amount");
 const checkoutForm = document.getElementById("checkout-form");
+const submitOrderBtn = checkoutForm.querySelector('button[type="submit"]');
 const formErrorEl = document.getElementById("form-error");
 const orderSuccessEl = document.getElementById("order-success");
 const orderCodeEl = document.getElementById("order-code");
@@ -244,14 +266,15 @@ closeCartBtn.addEventListener("click", closeCart);
 cartBackdrop.addEventListener("click", closeCart);
 continueShoppingBtn.addEventListener("click", closeCart);
 
-// Xử lý đặt hàng COD
-checkoutForm.addEventListener("submit", (event) => {
+// Xử lý đặt hàng COD và lưu lên Cloud Firestore
+checkoutForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   formErrorEl.hidden = true;
 
   const name = document.getElementById("customer-name").value.trim();
   const phone = document.getElementById("customer-phone").value.trim();
   const address = document.getElementById("customer-address").value.trim();
+  const note = document.getElementById("customer-note").value.trim();
   const consent = document.getElementById("consent-check").checked;
 
   if (!name) {
@@ -279,17 +302,61 @@ checkoutForm.addEventListener("submit", (event) => {
     return;
   }
 
-  // Đặt hàng thành công: hiện mã đơn, lời cảm ơn và xóa giỏ
-  const code = generateOrderCode();
-  cart = [];
-  saveCart();
-  checkoutForm.reset();
-  renderCart();
+  const detailedItems = getCartDetails();
+  if (detailedItems.length === 0) {
+    formErrorEl.textContent = "Giỏ hàng đang trống, vui lòng chọn sản phẩm trước khi đặt hàng.";
+    formErrorEl.hidden = false;
+    return;
+  }
 
-  cartItemsEl.innerHTML = "";
-  freeshipHintEl.hidden = true;
-  orderCodeEl.textContent = code;
-  orderSuccessEl.hidden = false;
+  const subtotal = detailedItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const shipping = subtotal >= FREESHIP_THRESHOLD ? 0 : SHIPPING_FEE;
+  const total = subtotal + shipping;
+  const code = generateOrderCode();
+
+  submitOrderBtn.disabled = true;
+  submitOrderBtn.textContent = "Đang gửi đơn hàng...";
+
+  try {
+    await addDoc(collection(db, "donhang"), {
+      orderCode: code,
+      customer: {
+        name,
+        phone: digitsOnly,
+        address,
+        note
+      },
+      items: detailedItems.map((item) => ({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        qty: item.qty
+      })),
+      subtotal,
+      shipping,
+      total,
+      paymentMethod: "COD",
+      consent: true,
+      createdAt: serverTimestamp()
+    });
+
+    cart = [];
+    saveCart();
+    checkoutForm.reset();
+    renderCart();
+
+    cartItemsEl.innerHTML = "";
+    freeshipHintEl.hidden = true;
+    orderCodeEl.textContent = code;
+    orderSuccessEl.hidden = false;
+  } catch (err) {
+    console.error("Lỗi lưu đơn hàng Firestore:", err);
+    formErrorEl.textContent = "Không thể gửi đơn hàng lúc này. Vui lòng kiểm tra kết nối mạng và thử lại.";
+    formErrorEl.hidden = false;
+  } finally {
+    submitOrderBtn.disabled = false;
+    submitOrderBtn.textContent = "Đặt hàng (COD)";
+  }
 });
 
 // Khởi tạo giao diện ban đầu

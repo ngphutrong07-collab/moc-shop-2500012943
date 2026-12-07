@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ehe coffee — Cà phê hạt &amp; Dụng cụ pha chế tại TP.HCM</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Thanh thông báo luôn hiển thị -->
+  <div class="practice-notice" role="status">
+    Website thực hành – không bán hàng thật
+  </div>
+
+  <!-- Đầu trang -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo">Ehe coffee</a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="#san-pham">Sản phẩm</a>
+        <a href="#chinh-sach">Chính sách</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+
+      <button type="button" id="open-cart-btn" class="cart-toggle" aria-label="Mở giỏ hàng">
+        <span class="cart-icon" aria-hidden="true">🛒</span>
+        <span class="cart-label">Giỏ hàng</span>
+        <span id="cart-count" class="cart-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Banner khuyến mãi -->
+    <section class="hero-banner">
+      <div class="container hero-content">
+        <span class="hero-tag">Ưu đãi tại TP.HCM</span>
+        <h1>Cà phê hạt rang mộc &amp; dụng cụ pha chế chuẩn gu</h1>
+        <p class="hero-desc">
+          Miễn phí giao hàng cho đơn từ <strong>300.000đ</strong>. Giao nhanh nội thành TP.HCM, thanh toán khi nhận hàng (COD).
+        </p>
+        <p class="hero-practice-note">Website thực hành – không bán hàng thật</p>
+        <a href="#san-pham" class="btn btn-primary">Xem sản phẩm ngay</a>
+      </div>
+    </section>
+
+    <!-- Danh mục sản phẩm -->
+    <section id="san-pham" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Sản phẩm nổi bật</h2>
+            <p class="section-subtitle">Chọn cà phê hạt rang mới hoặc dụng cụ pha chế phù hợp với bạn</p>
+          </div>
+          <div class="filter-group" role="group" aria-label="Lọc theo nhóm sản phẩm">
+            <button type="button" class="filter-btn active" data-category="Tất cả">Tất cả (8)</button>
+            <button type="button" class="filter-btn" data-category="Cà phê hạt">Cà phê hạt (4)</button>
+            <button type="button" class="filter-btn" data-category="Dụng cụ pha chế">Dụng cụ pha chế (4)</button>
+          </div>
+        </div>
+
+        <div id="product-grid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- Chính sách -->
+    <section id="chinh-sach" class="section section-alt">
+      <div class="container">
+        <h2>Chính sách cửa hàng</h2>
+        <div class="policy-grid">
+          <article class="policy-card">
+            <div class="policy-emoji" aria-hidden="true">🚚</div>
+            <h3>Chính sách giao hàng</h3>
+            <p>
+              Phí giao hàng đồng giá <strong>25.000đ</strong> tại TP.HCM.
+              <strong>Miễn phí giao hàng</strong> cho đơn hàng có tạm tính từ <strong>300.000đ</strong> trở lên.
+            </p>
+          </article>
+          <article class="policy-card">
+            <div class="policy-emoji" aria-hidden="true">🔄</div>
+            <h3>Đổi trả trong 7 ngày</h3>
+            <p>
+              Hỗ trợ đổi trả trong vòng <strong>7 ngày</strong> kể từ khi nhận hàng nếu sản phẩm bị lỗi kỹ thuật, hư hỏng khi vận chuyển hoặc giao nhầm món.
+            </p>
+          </article>
+          <article class="policy-card">
+            <div class="policy-emoji" aria-hidden="true">💵</div>
+            <h3>Thanh toán COD an toàn</h3>
+            <p>
+              Chỉ áp dụng <strong>thanh toán khi nhận hàng (COD)</strong>. Khách hàng được kiểm tra ngoại quan gói hàng trước khi thanh toán.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Liên hệ -->
+    <section id="lien-he" class="section">
+      <div class="container">
+        <h2>Liên hệ Ehe coffee</h2>
+        <div class="contact-card">
+          <div>
+            <p><strong>Cửa hàng:</strong> Ehe coffee — Cà phê hạt &amp; Dụng cụ pha chế</p>
+            <p><strong>Địa chỉ:</strong> 123 Đường Nguyễn Đình Chiểu, Quận 3, TP. Hồ Chí Minh</p>
+          </div>
+          <div>
+            <p><strong>Giờ mở cửa:</strong> 08:00 – 21:00 (Thứ 2 – Chủ nhật)</p>
+            <p><strong>Điện thoại hỗ trợ:</strong> 0909 000 123 (minh họa thực hành)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Ehe coffee — TP.HCM</p>
+      <p class="footer-note">Website thực hành – không bán hàng thật</p>
+    </div>
+  </footer>
+
+  <!-- Nền tối khi mở giỏ hàng -->
+  <div id="cart-backdrop" class="cart-backdrop" hidden></div>
+
+  <!-- Ngăn kéo Giỏ hàng & Đặt hàng -->
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Giỏ hàng và đặt hàng" hidden>
+    <div class="cart-drawer-header">
+      <h3>Giỏ hàng của bạn</h3>
+      <button type="button" id="close-cart-btn" class="icon-btn" aria-label="Đóng giỏ hàng">✕</button>
+    </div>
+
+    <div class="cart-drawer-body">
+      <div id="freeship-hint" class="freeship-hint"></div>
+      <div id="cart-items" class="cart-items"></div>
+
+      <div id="cart-summary" class="cart-summary" hidden>
+        <div class="summary-row">
+          <span>Tạm tính</span>
+          <strong id="subtotal-amount">0đ</strong>
+        </div>
+        <div class="summary-row">
+          <span>Phí giao hàng</span>
+          <strong id="shipping-amount">0đ</strong>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Tổng tiền</span>
+          <strong id="total-amount">0đ</strong>
+        </div>
+      </div>
+
+      <!-- Form đặt hàng COD -->
+      <form id="checkout-form" class="checkout-form" hidden novalidate>
+        <h4>Thông tin giao hàng</h4>
+
+        <div class="form-group">
+          <label for="customer-name">Họ tên <span class="required">*</span></label>
+          <input type="text" id="customer-name" name="name" placeholder="Ví dụ: Nguyễn Văn A" required />
+        </div>
+
+        <div class="form-group">
+          <label for="customer-phone">Số điện thoại <span class="required">*</span></label>
+          <input type="tel" id="customer-phone" name="phone" placeholder="Ví dụ: 0901234567" required />
+        </div>
+
+        <div class="form-group">
+          <label for="customer-address">Địa chỉ giao hàng <span class="required">*</span></label>
+          <textarea id="customer-address" name="address" rows="2" placeholder="Số nhà, tên đường, phường/xã, quận/huyện, TP.HCM" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="customer-note">Ghi chú</label>
+          <input type="text" id="customer-note" name="note" placeholder="Ví dụ: Giao giờ hành chính, gọi trước khi giao" />
+        </div>
+
+        <div class="payment-box">
+          <span class="payment-label">Phương thức thanh toán</span>
+          <div class="payment-cod">
+            <input type="radio" id="payment-cod" name="payment" value="COD" checked />
+            <label for="payment-cod">Thanh toán khi nhận hàng (COD)</label>
+          </div>
+        </div>
+
+        <label class="consent-checkbox">
+          <input type="checkbox" id="consent-check" required />
+          <span>Tôi đồng ý cho cửa hàng dùng thông tin này để giao hàng</span>
+        </label>
+
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-full">Đặt hàng (COD)</button>
+      </form>
+
+      <!-- Thông báo đặt hàng thành công -->
+      <div id="order-success" class="order-success" hidden>
+        <div class="success-icon" aria-hidden="true">✅</div>
+        <h4>Đặt hàng thành công!</h4>
+        <p>Cảm ơn bạn đã đặt hàng tại <strong>Ehe coffee</strong>.</p>
+        <p class="order-code-box">
+          Mã đơn hàng của bạn: <strong id="order-code"></strong>
+        </p>
+        <p class="order-note">Nhân viên sẽ liên hệ xác nhận giao hàng COD trong thời gian sớm nhất.</p>
+        <button type="button" id="continue-shopping-btn" class="btn btn-secondary btn-full">Tiếp tục xem sản phẩm</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast thông báo thêm vào giỏ -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
